@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>国内标准 - 后量子密码</title>
+    <meta name="description" content="国内标准：后量子密码分析与制标工作">
+    <link rel="stylesheet" href="static/css/styles.css">
+    <link rel="stylesheet" href="static/css/all.min.css">
+     <link rel="icon" type="image/icon" href="static/img/favicon.ico">
+    <style>
+        main {
+            padding: 4rem 1.5rem 2rem !important;
+            max-width: 1400px !important;
+        }
+
+        .cyber-card {
+            padding: 1.5rem !important;
+            margin: 1.5rem 0 !important;
+            max-width: 100% !important;
+        }
+
+        .cyber-card h2 {
+            font-size: 1.8rem !important;
+            margin-bottom: 1rem !important;
+        }
+
+        .news-section {
+            background: var(--card-bg);
+            padding: 1.2rem 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .news-section h3 {
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .news-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem 1.5rem;
+            /* 行间距、列间距 */
+        }
+
+        /* 窄屏时自动切换为单列 */
+        @media (max-width: 800px) {
+            .news-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .news-list li {
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+        }
+
+        .news-list a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        .news-list a:hover {
+            text-decoration: underline;
+        }
+
+        .domestic-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 1000px) {
+            .domestic-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 复用国际页的 accordion 样式 */
+        .algorithm-accordion {
+            margin-bottom: 0.6rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .algorithm-header {
+            background: #f8f9fa;
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+            user-select: none;
+        }
+
+        .algorithm-header:hover {
+            background: #e9ecef;
+        }
+
+        .algorithm-header.active {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .algorithm-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .algorithm-header.active .accordion-icon {
+            transform: rotate(180deg);
+            color: white;
+        }
+
+        .algorithm-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background: white;
+        }
+
+        .algorithm-content.active {
+            max-height: 5000px;
+            transition: max-height 0.5s ease-in;
+        }
+
+        .algorithm-details {
+            padding: 1rem;
+            line-height: 1.7;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .detail-value {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .team-header {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .team-header i {
+            color: var(--secondary-color);
+        }
+
+        /* 折叠区块 */
+        .algorithm-accordion {
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            margin-bottom: 0.8rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: #fff;
+        }
+
+        .algorithm-header {
+            padding: 0.8rem 1rem;
+            background: #f8f9fa;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.3s;
+            user-select: none;
+        }
+
+        .algorithm-header:hover {
+            background: #e9ecef;
+        }
+
+        .algorithm-header.active {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s ease;
+            color: var(--secondary-color);
+        }
+
+        .algorithm-header.active .accordion-icon {
+            transform: rotate(180deg);
+            color: white;
+        }
+
+        .algorithm-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: white;
+        }
+
+        .algorithm-content.active {
+            max-height: 1000px;
+            transition: max-height 0.5s ease;
+        }
+
+        .algorithm-details {
+            padding: 1rem;
+            line-height: 1.7;
+        }
+
+        .detail-item {
+            margin-bottom: 0.8rem;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .detail-value {
+            color: #555;
+            font-size: 0.9rem;
+            word-break: break-all;
+        }
+
+        /* algorithmName, purpose, hardProblemType 同行显示 */
+        .algorithm-name-line {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .algorithm-name {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+
+        /* purpose 彩色标签 */
+        .algorithm-purpose-tag {
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+
+        .algorithm-purpose-tag.sign {
+            background-color: #ffeaea;
+            color: #e53935;
+        }
+
+        .algorithm-header.active .algorithm-purpose-tag.sign {
+            background-color: #e53935;
+            color: #fff;
+        }
+
+        .algorithm-purpose-tag.default {
+            background-color: #e6f3ff;
+            color: #1e88e5;
+        }
+
+        .algorithm-header.active .algorithm-purpose-tag.default {
+            background-color: #1e88e5;
+            color: #fff;
+        }
+
+        /* hardProblemType 灰色标签 */
+        .algorithm-problem-tag {
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: #f1f1f1;
+            color: #666;
+            font-size: 0.75rem;
+        }
+
+        .algorithm-header.active .algorithm-problem-tag {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo-section" data-page="home" onclick="goToHome()">
+                <div class="logo-section" data-page="home" onclick="goToHome()">
+                    <img src="static/picture/logo.png" alt="Logo" class="logo-image">
+                    <span class="logo-text">后量子密码</span>
+                </div>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="nav-link">首页</a></li>
+                <li><a href="international-standard.html" class="nav-link">国际标准</a></li>
+                <li><a href="domestic-standard.html" class="nav-link   active">国内标准</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- 国内进展 -->
+        <div class="cyber-card">
+            <h2><i class="fas fa-newspaper"></i> 国内进展</h2>
+            <div class="news-section">
+                <h3><i class="fas fa-bullhorn"></i> 最新动态</h3>
+                <ul class="news-list">
+                    <li><a href="http://www.qtc.com.cn/flash/17240574296677.html" target="_blank">[24.8]
+                            西电广研院牵头撰写的《后量子密码迁移白皮书》已于6月正式发布 | 量子科技中心</a></li>
+                    <li><a href="http://www.qtc.com.cn/flash/17317306947375.html?destination=/flash/17317306947375.html"
+                            target="_blank">[24.11] 台湾的三种后量子密码算法入围NIST第二轮附加数字签名算法胜出名单 | 量子科技中心</a></li>
+                    <li><a href="https://www.niccs.org.cn/symmbzyjy/tzgg/pc/content/1937422988373135360/content_1937422988373135360.html"
+                            target="_blank">[25.2] 关于开展新一代商用密码算法征集活动的公告 - 商用密码标准研究院</a></li>
+                    <li><a href="https://hou-liang.cn/nd.jsp?id=37" target="_blank">[25.3]
+                            后量科技出席量子信息网络产业联盟第五次全会并在会上发表中国后量子迁移白皮书 - 后量科技</a></li>
+                    <li><a href="https://www.openhitls.net/zh/news/2025-5-30.html" target="_blank">[25.5]
+                            openHiTLS业界首款面向全场景的开源密码套件社区官网</a></li>
+                    <li><a href="https://www.sohu.com/a/918633271_121880955" target="_blank">[25.7] 2025年中国联通后量子密码白皮书 -
+                            中国联通</a></li>
+                    <li><a href="https://www.cacrnet.org.cn/site/content/1664.html" target="_blank">[25.9]
+                            中国密码学会2025年量子密码学术年会在阿勒泰成功举办</a></li>
+                    <li><a href="https://cn.chinadaily.com.cn/a/202510/15/WS68ef6969a310c4deea5ec7fa.html"
+                            target="_blank">[25.10] 中国移动发布《抗量子密码迁移白皮书》 系统构建通信行业安全迁移战略路径 - 中国日报网</a></li>
+                    <li><a href="https://www.niccs.org.cn/symmbzyjy/tzgg/pc/content/1976155884915003392/content_1976155884915003392.html"
+                            target="_blank">[25.10] 关于征集新一代公钥密码算法提案的通知 - 商用密码标准研究院</a></li>
+                </ul>
+
+            </div>
+        </div>
+
+        <!-- 团队进展 -->
+        <div class="cyber-card">
+            <h2><i class="fas fa-users"></i> 国内主要研究团队</h2>
+
+            <div class="domestic-container">
+                <div class="review-phase">
+                    <div class="team-header"><i class="fas fa-user-tie"></i> 王小云团队</div>
+                    <div id="wxy-list"></div>
+                </div>
+
+                <div class="review-phase">
+                    <div class="team-header"><i class="fas fa-user-tie"></i> 路献辉团队</div>
+                    <div id="lxh-list"></div>
+                </div>
+
+                <div class="review-phase">
+                    <div class="team-header"><i class="fas fa-user-tie"></i> 郁昱团队</div>
+                    <div id="yy-list"></div>
+                </div>
+
+                <div class="review-phase">
+                    <div class="team-header"><i class="fas fa-user-tie"></i> 赵运磊团队</div>
+                    <div id="zyl-list"></div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="cyber-card">
+            <h2><i class="fas fa-info-circle"></i>关于我们</h2>
+            <p style="line-height: 1.8; color: var(--text-color);">
+                <strong>公司创始人为西安电子科技大学裴庆祺教授，由上海市领军人才韩军教授、抗量子密码专家王励成教授等担任专家顾问。
+                </strong>
+            <ul>
+                <li>
+                    <p><strong>创始人 裴庆祺</strong></p>
+                    <p>西安电子科技大学教授/博士生导师</p>
+                    <p>担任陕西省区块链与安全计算重点实验室主任，教育部区块链技术应用与评测工程研究中心副主任，2011年入选教育部新世纪优秀人才支持计划，2025年入选网信创新人才。主持/参与了国家自然基金重点项目、国家重点研发计划、国家863计划、新一代移动通信重大专项等项目40余项。入选ScholarGPS“2024年全球前0.05%顶尖学者榜单”、入选斯坦福2023年、2024年、2025年“全球前2%顶尖科学家榜单”。</p>
+                </li>
+                <li>
+                    <p><strong>首席技术官 韩军</strong></p>
+                    <p>复旦大学教授、博士生导师</p>
+                    <p>上海市领军人才</p>
+                    <p>中国密码学会密码芯片专委会委员</p>
+                    <p>复旦大学IP与芯片架构创新中心主任</p>
+                </li>
+                <li>
+                    <p><strong>技术顾问 王励成</strong></p>
+                    <p>北京理工大学长聘教授</p>
+                    <p>中国密码学会理事</p>
+                    <p>北京市通信学会通信安全技术专业委员会委员</p>
+                    <p>长期从事抗量子密码理论与技术、区块链和量子计算等研究</p>
+                </li>
+            </ul>
+            </p>
+        </div>
+    </main>
+
+    <script>
+        function goToHome() {
+            window.location.href = 'index.html';
+        }
+
+        function toggleAlgorithm(header) {
+            const content = header.nextElementSibling;
+            const active = header.classList.toggle('active');
+            if (active) {
+                content.classList.add('active');
+            } else {
+                content.classList.remove('active');
+            }
+        }
+
+        function createAlgorithmHTML(algorithm) {
+            const name = algorithm.algorithmName || "未命名算法";
+            const type = algorithm.hardProblemType || "未知类型";
+
+            // 颜色分类
+            let purposeClass = "default";
+            if (algorithm.purpose?.includes("加密")) purposeClass = "encrypt";
+            else if (algorithm.purpose?.includes("签名")) purposeClass = "sign";
+
+            const purpose = algorithm.purpose
+                ? `<span class="algorithm-purpose-tag ${purposeClass}">${algorithm.purpose}</span>`
+                : "";
+            const hardProblemType = algorithm.hardProblemType
+                ? `<span class="algorithm-problem-tag">${algorithm.hardProblemType}</span>`
+                : "";
+
+            let commentsHTML = "";
+            if (algorithm.allComments) {
+                const commentLinks = algorithm.allComments
+                    .split(/\r?\n+/)
+                    .map(link => link.trim())
+                    .filter(link => link)
+                    .map(link => `<li><a href="${link}" target="_blank">${link}</a></li>`)
+                    .join("");
+                commentsHTML = `
+            <div class="detail-item">
+                <div class="detail-label"><i class="fas fa-comments"></i>所有评论</div>
+                <ul class="detail-value comment-list">${commentLinks}</ul>
+            </div>`;
+            }
+
+            return `
+        <div class="algorithm-accordion">
+          <div class="algorithm-header" onclick="toggleAlgorithm(this)">
+            <div class="algorithm-name-line">
+              <span class="algorithm-name">${name}</span>
+              ${purpose}
+              ${hardProblemType}
+            </div>
+            <i class="fas fa-chevron-down accordion-icon"></i>
+          </div>
+          <div class="algorithm-content">
+            <div class="algorithm-details">
+              ${algorithm.hardProblem ? `
+              <div class="detail-item">
+                <div class="detail-label"><i class="fas fa-cubes"></i>具体困难问题</div>
+                <div class="detail-value">${algorithm.hardProblem}</div>
+              </div>` : ''}
+
+              ${algorithm.author ? `
+              <div class="detail-item">
+                <div class="detail-label"><i class="fas fa-user"></i>作者团队</div>
+                <div class="detail-value">${algorithm.author}</div>
+              </div>` : ''}
+
+              ${algorithm.officialSite ? `
+              <div class="detail-item">
+                <div class="detail-label"><i class="fas fa-globe"></i>官网链接</div>
+                <div class="detail-value"><a href="${algorithm.officialSite}" target="_blank">${algorithm.officialSite}</a></div>
+              </div>` : ''}
+
+                ${algorithm.sourceCode ? `
+                <div class="detail-item">
+                    <div class="detail-label"><i class="fas fa-code"></i>源代码链接</div>
+                    <div class="detail-value"><a href="${algorithm.sourceCode}" target="_blank">${algorithm.sourceCode}</a></div>
+                </div>` : ''}
+
+                ${algorithm.standardDoc ? `
+                <div class="detail-item">
+                    <div class="detail-label"><i class="fas fa-file-alt"></i>标准化文件连接</div>
+                    <div class="detail-value"><a href="${algorithm.standardDoc}" target="_blank">${algorithm.standardDoc}</a></div>
+                </div>` : ''}
+
+                ${commentsHTML}
+
+                ${algorithm.description ? `
+                <div class="detail-item">
+                    <div class="detail-label"><i class="fas fa-info-circle"></i>算法特色简介</div>
+                    <div class="detail-value">${algorithm.description}</div>
+                </div>` : ''}
+
+                ${algorithm.progress ? `
+                <div class="detail-item">
+                    <div class="detail-label"><i class="fas fa-forward"></i>算法后续进展</div>
+                    <div class="detail-value">${algorithm.progress}</div>
+                </div>` : ''}
+
+
+
+
+
+
+            </div>
+          </div>
+        </div>
+      `;
+        }
+
+        async function loadDomesticData() {
+            const basePath = window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1);
+
+
+            const paths = [
+                basePath + 'static/data/algorithms.json',
+                'static/data/algorithms.json',
+                './static/data/algorithms.json',
+                '/static/data/algorithms.json'
+            ];
+
+            let data = null;
+            for (const path of paths) {
+                try {
+                    const res = await fetch(path);
+                    if (res.ok) {
+                        data = await res.json();
+                        break;
+                    }
+                } catch { }
+            }
+
+            if (!data) return;
+
+            const teams = ['wxy', 'lxh', 'yy', 'zyl'];
+            teams.forEach(team => {
+                const container = document.getElementById(`${team}-list`);
+                if (data[team]) {
+                    container.innerHTML = data[team].map(a => createAlgorithmHTML(a)).join('');
+                } else {
+                    container.innerHTML = `<p style="color:#888;">暂无数据</p>`;
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadDomesticData();
+        });
+    </script>
+</body>
+
+</html>
